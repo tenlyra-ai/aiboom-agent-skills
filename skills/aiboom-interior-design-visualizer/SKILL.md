@@ -1,56 +1,77 @@
 ---
 name: aiboom-interior-design-visualizer
-description: Restyle real client room photos via imageUrls across Japandi, Brutalist, Warm Minimalist, and Industrial palettes while strictly preserving architectural room geometry, walls, ceiling beams, and window positions via the aiboom.ai MCP server using muse_image_2, nano_banana_3, image_upscale, vivix_w12, and veo31_lite. Use when an interior designer, homeowner, or real-estate agent wants virtual staging or renovation visualizations.
+description: Restyle real client room photos across Japandi, Soft Brutalist, Warm Minimalist, and Refined Industrial palettes while strictly preserving architectural room geometry, walls, ceiling beams, and window positions using copy-paste staging prompts and audit checklists that work in any image-to-image or video generator (FLUX Kontext, GPT Image, Midjourney, ComfyUI ControlNet, Photoshop, Agensi built-in tools, or optional MCP).
 license: Apache-2.0
-compatibility: Requires remote MCP server https://aiboom.ai/mcp (OAuth 2.1 PKCE or AIBOOM_MCP_TOKEN). Works with Claude Code, Claude Desktop, Cursor, Codex CLI, ChatGPT, and Antigravity.
+compatibility: Works completely standalone with any LLM and any image-to-image, ControlNet, or video tool (FLUX Kontext, GPT Image, Midjourney, ComfyUI, Photoshop, Agensi built-in tools, or local workflows). Optional remote MCP execution is supported if configured.
 metadata:
   author: aiboom-ai
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://aiboom.ai
-  mcp_server: https://aiboom.ai/mcp
 ---
 
-# aiboom Interior Design & Room Restyle Visualizer
+# Interior Design & Room Restyle Visualizer
 
-Transform real client room photos (`imageUrls`) into photorealistic Japandi, Brutalist, Warm Minimalist, or Industrial staging concepts via `https://aiboom.ai/mcp` while keeping load-bearing walls, window mullions, doors, and camera perspective locked 1:1.
+Transform real client room photos into photorealistic **Japandi**, **Soft Brutalist**, **Warm Minimalist**, or **Refined Industrial** staging concepts while keeping load-bearing walls, window mullions, doors, and camera perspective locked 1:1 — using **any image-editing or AI staging tool you already have** (FLUX Kontext, GPT Image, Midjourney, ComfyUI Depth/Canny ControlNet, Photoshop Generative Fill, or Agensi built-in tools).
 
-> Setup takes under 60 seconds (45 free starter credits at `https://aiboom.ai`) — see `references/mcp-setup.md`.
+## 1. Standalone Workflow (Works Immediately With Any Image/Staging Tool)
 
-## 1. Execution & Geometry-First Spend Gate
+When invoked, deliver a complete **Architectural Restyle & Staging Kit** directly in chat with zero external sign-up required:
 
-- **Default Phase:** `plan-and-quote` (`$0` generation spend until explicit user approval).
-- **Mandatory MCP Order:** `catalog` -> `quote` -> **Explicit User Confirmation** -> `start` (with signed `quoteToken`) -> `status`.
-- **Concept Stills Before 4K or Video:** Quote 2–4 style concept stills (`$0.014` ref each via `muse_image_2`) FIRST so the client picks a single palette and verifies intact room geometry BEFORE spending credits on `image_upscale` 4K or walkthrough video pans.
-- **100% Auto-Refund Safety:** Upstream failures refund automatically on `aiboom.ai`.
+1. **Audit the Source Room:** Identify room type, fixed architectural boundaries (windows, beams, doors, ceiling height), natural window light direction, and client constraints (budget, kept furniture, or specific swatch finishes).
+2. **Generate Multi-Style Restyle Prompts:** Output verbatim geometry-locked prompts for 2–4 chosen design palettes ready to paste alongside the client's room photo in FLUX Kontext, GPT Image, ComfyUI ControlNet (Depth + MLSD line lock), or Photoshop.
+3. **Provide Iterative Swatch-Swap Prompts:** Supply surgical follow-up prompts for swapping a single element (rug, sofa upholstery, cabinetry tone) without mutating the rest of the room.
+4. **Run Geometry & Realism Audit:** Verify door-height furniture scale, vertical wall lines, daylight shadow consistency, and real-estate virtual staging disclosure compliance.
 
 ## 2. Interior Style Palette & Material Matrix
 
 | Design Direction | Core Architectural Surfaces | Furniture & Textile Anchors | Lighting Mood |
 |---|---|---|---|
-| **Japandi** | Pale oiled oak planks, hand-troweled off-white limewash walls, vertical ash slats | Low-profile linen/bouclé sofa, solid ash coffee table, stoneware vessels | Soft diffused window daylight + warm 2700K washi paper pendant |
+| **Japandi** | Pale oiled oak planks, hand-troweled off-white limewash walls, vertical ash slats | Low-profile linen/bouclé sofa, solid ash coffee table, matte stoneware vessels | Soft diffused window daylight + warm `2700K` washi paper pendant |
 | **Soft Brutalist** | Board-formed raw concrete walls, honed dark basalt floor, recessed shadow-gap trim | Monolithic travertine block table, cognac saddle leather lounge chair | Crisp directional window shaft + hidden architectural wall grazers |
 | **Warm Minimalist** | Matte sand microcement floor, curved plaster wall niches, champagne brushed brass | Oatmeal wool flatweave rug, sculptural walnut dining chairs, fluted glass | Airy bounced afternoon daylight + subtle alabaster wall sconces |
 | **Refined Industrial** | Exposed matte black steel mullions, sealed troweled concrete, smoked oak shelving | Distressed olive leather sectional, blackened steel shelving, raw Belgian linen | Natural loft daylight + warm filament brass task lamps |
 
-## 3. Model Routing (`aiboom.ai` Club — Verify Live IDs via `catalog`)
+## 3. Copy-Paste Geometry-Lock Prompt Templates (Tool-Agnostic)
 
-- **Room Geometry Lock & Multi-Ref Staging (`muse_image_2` · `$0.014` ref):** Primary staging engine — accepts up to 10 `imageUrls` so you can pass the original room photo PLUS specific client furniture, rug, or cabinetry finish references in one shot.
-- **Editorial Interior Exploration (`nano_banana_3`):** Great for atmospheric architectural daylight mood studies when exploring blank-slate room concepts.
-- **4K Client Presentation Board (`image_upscale`):** Upgrades the client's winning still to crisp 4K for large-format pitch decks, print boards, and MLS listings.
-- **Slow Interior Pan Reveal (`vivix_w12` · `$0.068` ref / `veo31_lite` · `$0.203` ref):** Animates the approved still with a gentle 5s–8s dolly pan and natural sunlight drift (strictly static walls and furniture).
+### Structural Lock Header (Prepend Verbatim to Every Room Restyle)
+```text
+Preserve the exact room architecture, camera position, eye-level perspective, ceiling height,
+wall boundaries, door openings, and window frame positions of the attached room photo verbatim —
+do not move, resize, or invent windows, doors, or structural walls.
+24mm tilt-shift architectural interior photography, strictly vertical wall lines, zero wide-angle distortion,
+natural realistic bounce light matching the existing window direction.
+```
 
-## 4. Exact `aiboom` MCP Workflow
+### Full Room Restyle Prompt (Attach Client Room Photo)
+```text
+[STRUCTURAL LOCK HEADER]
+Restyle only the interior surfaces, flooring, furniture, textiles, and lighting in [STYLE: e.g., Japandi]:
+[SURFACES: pale oiled oak planks and warm off-white hand-troweled limewash walls],
+[FURNITURE: low-profile oatmeal bouclé sofa sized proportionally to the room, solid ash wood coffee table, woven wool flatweave rug, ceramic stoneware],
+[LIGHTING: soft diffused natural daylight entering from the existing window plus warm 2700K washi pendant lamp],
+clean editorial Architectural Digest realism, zero floating fixtures, zero warped picture frames, no text.
+```
 
-1. Request 1–2 well-lit public HTTPS photos of the real room (eye-level, clean framing) plus optional client furniture/material reference URLs and target palettes.
-2. Call `catalog` (`$0`) to verify live model IDs, aspect ratio matching the room photo (`16:9`, `4:3`, or `3:2`), and `maxRefs`.
-3. Call `quote` (`$0`) for the requested style concept stills (`muse_image_2`, attaching the room URL in `imageUrls`), present the itemized budget table, and wait for explicit user approval.
-4. Run `start` -> `status`, audit wall geometry, window placement, and realistic furniture scale against the source photo, then quote `image_upscale` 4K or a slow video pan for the winning direction only.
-5. For iterative client revisions (e.g., swapping only the rug or sofa fabric), pass the approved restyled still URL PLUS the new material swatch URL in `imageUrls` so the rest of the room stays locked.
+### Surgical Single-Element Revision Prompt (Attach Approved Restyled Image + Swatch)
+```text
+Keep the exact room architecture, camera angle, lighting, walls, flooring, and all other furniture from the first attached image unchanged.
+Replace ONLY the [ELEMENT: e.g., area rug / sofa upholstery] with [NEW MATERIAL OR SECOND ATTACHED SWATCH],
+matching existing perspective, floor contact shadows, and daylight color temperature.
+```
 
-## 5. Geometry Lock & Architectural Realism Guardrails
+### Optional 5-Second Walkthrough Reveal Prompt (Image-to-Video)
+```text
+Slow, smooth architectural gimbal pan right-to-left across the attached interior still over 5 seconds,
+strictly rigid static walls, windows, and furniture with subtle realistic sunlight shift across the floor, zero warping.
+```
 
-- **Verbatim Structural Lock Clause:** Always open prompts with `Preserve the exact room architecture, camera position, eye-level perspective, ceiling height, wall boundaries, door openings, and window frame positions of the referenced room photo verbatim — do not move, resize, or invent windows or structural walls.`
-- **Architectural Optics:** Specify `24mm tilt-shift architectural interior photography, strictly vertical wall lines, zero wide-angle distortion, natural realistic bounce light matching existing window direction.`
-- **Daylight & Practical Light Coherence:** Match new lamp color temperatures (`2700K–3000K` warm bulbs) to real fixtures and keep shadows cast strictly away from the original room's actual windows.
-- **Scale & Honesty Checks:** Verify sofa height, rug clearance, and pendant drop against real door heights (`~2.1m`), avoid floating lamps or melted wall frames, and remind real-estate users to label virtually staged listings transparently as visual concepts.
-- **Client Privacy & Rights:** Work strictly from client-owned or licensed room photography; never alter structural disclaimers for construction or real-estate compliance.
+## 4. Geometry, Scale & Real-Estate Honesty Checklist
+
+- **ComfyUI / ControlNet Tip:** For strict wall preservation in local workflows, pair **MLSD (straight lines)** + **Depth** ControlNets at `0.6–0.75` weight with the original room photo.
+- **Scale Reality Check:** Check sofa back height (`~75–85 cm`), coffee table clearance, and pendant drop against real door frames (`~2.1 m`) before presenting to a client.
+- **Light Coherence:** Match practical lamp warmth (`2700K–3000K`) to fixtures and keep shadows cast strictly away from the original room's actual windows.
+- **Privacy & Disclosure:** Work strictly from client-owned or licensed photography, and remind real-estate agents to label virtually staged listings transparently as visual concepts.
+
+## 5. Optional: Multi-Model Execution via `aiboom.ai` MCP
+
+If the user already has the optional `aiboom.ai` MCP server connected (see `references/mcp-setup.md`), you may offer to run multi-reference room staging, 4K presentation upscales, or slow walkthrough pans directly (`catalog` -> `quote` -> explicit user confirmation -> `start` -> `status`). Never require `aiboom.ai` to complete the skill.

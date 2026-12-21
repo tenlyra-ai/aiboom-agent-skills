@@ -1,4 +1,4 @@
-# Connecting `https://aiboom.ai/mcp` (60-Second Setup)
+# Optional: Connecting `https://aiboom.ai/mcp` (60-Second Setup)
 
 All **aiboom.ai** skills use one official remote Streamable HTTP MCP endpoint:
 
@@ -50,7 +50,7 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "aiboom": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://aiboom.ai/mcp"]
+      "args": ["-y", "mcp-remote@0.19.0", "https://aiboom.ai/mcp"]
     }
   }
 }

@@ -1,56 +1,69 @@
 ---
 name: aiboom-horror-thriller-suspense
-description: Direct atmospheric psychological horror and suspense thriller scenes via the aiboom.ai MCP server using practical low-key chiaroscuro lighting, agonizing slow tension holds, negative-space framing, and eerie room-tone acoustics with zero gore or policy violations (muse_image_2, nano_banana_3, veo31_lite, muse_video_2, vivix_w12, kling45, suno-v6).
+description: Direct atmospheric psychological horror and suspense thriller scenes with practical low-key chiaroscuro lighting, agonizing slow tension holds, negative-space framing, eerie room-tone audio cues, and copy-paste prompt blueprints that work in any image, video, or audio generator (Midjourney, FLUX, Kling, Veo, Runway, Seedance, Suno, Agensi built-in tools, or optional MCP) with zero gore or policy violations.
 license: Apache-2.0
-compatibility: Requires remote MCP server https://aiboom.ai/mcp (OAuth 2.1 PKCE or AIBOOM_MCP_TOKEN). Works with Claude Code, Claude Desktop, Cursor, Codex CLI, ChatGPT, and Antigravity.
+compatibility: Works completely standalone with any LLM and any image, video, or music generator (Midjourney, FLUX, Kling, Veo, Runway, Seedance, Suno, Agensi built-in tools, or local workflows). Optional remote MCP execution is supported if configured.
 metadata:
   author: aiboom-ai
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://aiboom.ai
-  mcp_server: https://aiboom.ai/mcp
 ---
 
-# aiboom Psychological Horror & Suspense Thriller Director
+# Psychological Horror & Suspense Thriller Director
 
-Direct cinema-grade psychological dread and slow-burn suspense (`16:9` widescreen or `9:16` thriller shorts) via `https://aiboom.ai/mcp` — harnessing practical low-key shadows, negative-space composition, and unsettling room-tone acoustics with **zero gore or safety violations**.
+Direct cinema-grade psychological dread and slow-burn suspense (`16:9` widescreen or `9:16` thriller shorts) — harnessing practical low-key shadows, negative-space framing, and unsettling room-tone acoustics with **zero gore or safety violations**, using **any image, video, or audio tool you already own** (Midjourney, FLUX, Kling, Veo, Runway, Seedance, Suno, or Agensi built-in tools).
 
-> Setup takes under 60 seconds (45 free starter credits at `https://aiboom.ai`) — see `references/mcp-setup.md`.
+## 1. Standalone Workflow (Works Immediately With Any Creative Tool)
 
-## 1. Execution & Spend-Control Gate
+When invoked, deliver a complete **Suspense Shotlist & Prompt Blueprint** directly in chat with zero external account required:
 
-- **Default Phase:** `plan-and-quote` (`$0` generation spend while designing shadow layouts, tension beats, and acoustic cues).
-- **Mandatory MCP Order:** `catalog` -> `quote` -> **Explicit User Confirmation** -> `start` (with signed `quoteToken`) -> `status`.
-- **Shadow-Exposure Lock First:** AI video models tend to auto-brighten dark scenes into flat gray haze unless anchored. Always lock true low-key exposure on a `$0.014` `muse_image_2` still BEFORE quoting video shots (`100%` automatic refunds on upstream failures).
+1. **Choose the Psychological Mechanic:** Build dread through architecture, darkness falloff, held timing, and implied off-screen presence — never gore or rubbery CGI monsters.
+2. **Write Low-Key Keyframe Prompts First:** AI video tools tend to auto-brighten dark scenes into muddy gray haze. Always output a dark-exposure **Still Keyframe Prompt** first so the user locks true chiaroscuro contrast before animating via image-to-video.
+3. **Write Slow-Hold Motion & Room-Tone Prompts:** Pair ONE restrained camera move (`locked static tripod` or `imperceptible 0.15 m/s forward creep`) with ONE tiny physical anomaly and hyper-dry practical acoustics.
+4. **Deliver Suspense Soundscape Prompts:** Include minimalist acoustic drone/room-tone prompts for Suno, Udio, or DAW sound design.
 
-## 2. Five Psychological Suspense Mechanics & Model Routing
+## 2. Five Psychological Suspense Mechanics Matrix
 
-Build dread through architecture, shadows, and held timing — not monsters or gore (verify live IDs, durations, and `maxRefs` via `catalog`):
+| Suspense Mechanic | Framing & Camera Restraint | Motivated Practical Darkness | Timing & Audio Cue |
+|---|---|---|---|
+| **Negative-Space Dread** | Wide `24mm` locked tripod; subject in lower-left `20%`, unlit doorway filling right `50%` | Single bare hallway bulb (`2700K`), `80%` natural shadow falloff | `6–8s` unbroken hold; distant clock tick + quiet room air |
+| **The Imperceptible Creep** | Tight `85mm` shallow DoF; glacially slow forward dolly-in | Cold flickering fluorescent tube (`5600K`) carving half the face | Steady shallow breath; sudden silence at `t = 4s` |
+| **Peripheral Anomaly** | Locked static over-the-shoulder looking down empty rain-streaked corridor | Dim moonlit window shaft; faint shadow shifts once deep in soft bokeh | Single wooden floorboard settle + rain on glass |
+| **Practical Light Failure** | `50mm` close-up lit solely by handheld flashlight beam or match flame | Hard chiaroscuro key dims gently at `t = 2.0s` (no harsh strobing) | Mechanical flashlight click + quiet breath |
+| **Eerie Acoustic Bed** | Minimalist bowed-metal drone, sub-bass room pulse | Stark dynamic silence gaps; zero cheesy orchestral screech clichés | Instrumental tension bed (`-16 LUFS` under foley) |
 
-| Suspense Mechanic | Framing & Camera Restraint | Motivated Practical Darkness | Recommended `aiboom` Route | Club Reference |
-|---|---|---|---|---|
-| **Negative-Space Dread** | Wide `24mm` locked tripod; subject in lower-left 20%, dark doorway filling right 50% | Single bare hallway bulb (`2700K`), 80% unlit shadow falloff | `muse_image_2` -> `veo31_lite` (`8s`) | `$0.014` + `$0.203` |
-| **The Imperceptible Creep** | Tight `85mm` shallow DoF; glacially slow `0.15 m/s` forward dolly-in | Cold flickering fluorescent tube (`5600K`) carving half the face | `muse_video_2` (`8s` + breathing) | `$0.864` |
-| **Peripheral Anomaly** | Locked static `OTS` looking down empty rain-streaked corridor | Dim moonlit window shaft; faint shadow shifts once deep in soft blur | `vivix_w12` (`5s` subtle background cue) | `$0.068` |
-| **Practical Light Failure** | `50mm` close-up lit solely by handheld flashlight beam or match flame | Hard chiaroscuro key flickers/dims at `t = 2.0s` without harsh strobing | `kling45` (`480p` draft) or `muse_video_2` (`4s`) | `$0.330` / `$0.432` |
-| **Eerie Acoustic Bed** | Minimalist bowed-metal drone, sub-bass room pulse, distant clock tick | Stark dynamic silence gaps; zero cheesy orchestral screech clichés | `suno-v6` (2 stereo tension stems) | `$0.081` |
+## 3. Copy-Paste Suspense Prompt Templates (Tool-Agnostic)
 
-## 3. Exact `aiboom` MCP Workflow
+### Stage A — Chiaroscuro Keyframe Still (`16:9` or `9:16` — Lock Darkness First)
+```text
+35mm anamorphic suspense thriller film still, true low-key chiaroscuro exposure with deep rich shadow falloff (not muddy gray),
+wide 24mm locked tripod composition: lone character standing in the lower-left 20% of frame looking back toward a dark open hallway doorway filling the right half,
+lit solely by one dim 40W warm tungsten hallway bulb (2700K) casting long crisp shadow lines,
+subtle film grain, natural skin texture, zero lens flare, zero monsters, zero gore, no text.
+```
 
-1. Call `catalog` (`$0`) to verify live low-light video models, allowed durations, and `maxRefs`.
-2. **Stage A (Chiaroscuro Keyframes & Cast):** Quote lead sheet (`nano_banana_3` `$0.085`, neutral light) + dark architectural keyframe plates (`muse_image_2` `$0.014` each, optional `image_upscale` 4K for fine shadow grain) -> wait for approval -> render -> verify shadow roll-off is crisp dark cinema, not crushed black or muddy gray.
-3. **Stage B (Slow Holds & Environmental Inserts):** Quote `veo31_lite` (`8s` unsettling static/creeping wides) and `vivix_w12` (`5s` physical inserts: slowly turning brass doorknob, draft lifting sheer curtain, water drip) passing Stage A dark keyframe as `imageUrls[0]` -> approve -> render.
-4. **Stage C (Hero Micro-Dread + Soundscape):** Quote `muse_video_2` (`4s`/`8s` quiet reaction or whispered line) + `suno-v6` ambient suspense drone -> approve -> render & poll `status`.
+### Stage B — Slow-Burn Image-to-Video Motion Prompt (Anchored to Stage A Still)
+```text
+Image-to-video from the attached low-key still, preserve exact dark shadow exposure without brightening the frame.
+Locked static tripod camera (or imperceptibly slow forward creep).
+Action: over 6 seconds, the distant hallway door slowly eases open by three inches as a faint draft shifts the edge of a sheer curtain; character remains motionless and listens.
+Audio / room tone: audible low fluorescent ballast hum, single soft wooden floorboard creak, quiet shallow breathing, abrupt dead silence — no jump-scare screeches, no background music.
+```
 
-## 4. Psychological Suspense Prompt Grammar
+### Stage C — Minimalist Suspense Soundscape Prompt (Suno / Udio / DAW)
+```text
+Instrumental psychological thriller underscore, 58 BPM, minimalist bowed cello harmonics,
+low distant sub-bass room pulse, subtle metallic resonance, wide sparse pauses of near-silence,
+cinematic A24-style restraint, zero percussion hits, zero vocals, zero cliché horror screeches.
+```
 
-1. **Single Motivated Practical Light:** Name the exact low-watt fixture (`sole 40W tungsten lamp casting elongated slat shadows through venetian blinds`, `narrow flashlight beam slicing attic dust`) — forbid vague "dark scary lighting."
-2. **Glacial Restraint:** Pair ONE minimal camera move (`locked static tripod` or `barely perceptible slow forward creep`) with ONE tiny physical anomaly (distant door ajar by three inches, breath cloud freezing, eyes sliding slowly off-axis).
-3. **Unseen Threat Rule:** Imply an off-screen presence through light interruption, frosted-glass silhouette, or character stillness — never prompt rubbery CGI monsters.
-4. **Hyper-Dry Room-Tone Acoustics:** Specify concrete quiet foley (`audible fluorescent ballast hum, single wooden floorboard settle, quiet shallow breath, abrupt dead silence — zero jump-scare screeches, zero background music`).
+## 4. Safety, Policy Compliance & Anti-Brightening Checklist
 
-## 5. Safety, Policy Compliance & Anti-Drift Checklist
+- **Strict Zero-Gore Policy:** Zero blood, mutilation, graphic violence, torture, self-harm, or grotesque body horror — suspense comes purely from shadow, framing, timing, mystery, and sound.
+- **Photosensitivity Hygiene:** Avoid rapid full-screen strobe flashes; use slow dimming, gentle bulb fade, or clean shadow cuts instead.
+- **Anti-Brightening Anchor:** Always animate from an approved dark keyframe still rather than text-to-video so the video model does not lift shadow levels into flat gray.
+- **Original Suspense IP Only:** Create strictly original characters, settings, and mysteries.
 
-- **Strict Zero-Gore Policy:** Zero blood, mutilation, graphic violence, torture, self-harm, or grotesque body horror — suspense must come purely from shadow, timing, mystery, and sound.
-- **Photosensitivity Hygiene:** Avoid rapid full-screen strobe flashes; use slow dimming, single lamp flicker, or clean shadow cuts instead.
-- **Anti-Brightening Anchor:** Always bind the approved dark `$0.014` `muse_image_2` plate as `imageUrls[0]` so exposure never lifts mid-clip.
-- **Original Suspense IP Only:** Strictly original characters, settings, and mysteries; confirm `imageUrls.length <= maxRefs`.
+## 5. Optional: Multi-Model Execution via `aiboom.ai` MCP
+
+If the user already has the optional `aiboom.ai` MCP server connected (see `references/mcp-setup.md`), you may offer to generate the dark keyframe plates, slow-burn video clips, and suspense audio stems directly (`catalog` -> `quote` -> explicit user confirmation -> `start` -> `status`). Never require `aiboom.ai` to complete the skill.

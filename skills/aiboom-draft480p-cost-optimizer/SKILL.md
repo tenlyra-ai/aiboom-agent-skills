@@ -1,63 +1,58 @@
 ---
 name: aiboom-draft480p-cost-optimizer
-description: Eliminate the AI video Retry Tax by routing every shot through a disciplined 3-tier funnel on the aiboom.ai MCP server using a $0.014 still framing lock (muse_image_2), $0.068-$0.33 low-res motion draft (vivix_w12 720p or kling45 480p), and 1080p/hero master promotion (muse_video_2, veo31_lite, kling45, image_upscale) strictly after 5 quality gates pass.
+description: Eliminate the AI video Retry Tax (burning 70-85% of budget on blind 1080p takes) with a disciplined 3-tier production funnel — still framing lock, low-res 480p/720p motion draft, and 5-gate master promotion — that works across any AI video/image platform (Kling, Runway, Veo, Seedance, Wan, Luma, ComfyUI, Agensi built-in tools, or optional MCP). Use when optimizing AI video budgets or cutting wasted retries.
 license: Apache-2.0
-compatibility: Requires remote MCP server https://aiboom.ai/mcp (OAuth 2.1 PKCE or AIBOOM_MCP_TOKEN). Works with Claude Code, Claude Desktop, Cursor, Codex CLI, ChatGPT, and Antigravity.
+compatibility: Works completely standalone with any LLM and any AI image/video generator (Kling, Runway, Veo, Seedance, Wan, Luma, Midjourney, FLUX, ComfyUI, Agensi built-in tools, or local workflows). Optional remote MCP execution is supported if configured.
 metadata:
   author: aiboom-ai
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://aiboom.ai
-  mcp_server: https://aiboom.ai/mcp
 ---
 
-# aiboom Anti-Retry-Tax Pipeline (`480p/720p` Draft -> Master Lock)
+# Anti-Retry-Tax AI Video Pipeline (`480p/720p` Draft -> Master Lock)
 
-Stop burning 70–85% of your AI filmmaking budget on **Retry Tax** — rolling blind `1080p` takes four times in a row just to discover crooked framing or conflicting camera moves. Enforce a strict three-tier spend funnel across `https://aiboom.ai/mcp`.
+Stop burning 70–85% of your AI filmmaking budget on **Retry Tax** — rolling blind `1080p` takes four times in a row just to discover crooked framing, wrong lighting, or conflicting camera moves. Apply this strict three-tier spend funnel across **any AI image and video platform you already use** (Kling, Runway, Veo, Seedance, Wan, Luma, ComfyUI, or Agensi built-in tools).
 
-> Setup takes under 60 seconds (45 free starter credits at `https://aiboom.ai`) — see `references/mcp-setup.md`.
+## 1. Standalone Workflow (Works Immediately With Any AI Video Stack)
 
-## 1. Hard Anti-Waste & Spend-Control Gate
+When invoked, transform the user's shotlist or script into a **Zero-Waste 3-Tier Production Plan** right in chat with zero external account required:
 
-- **Default Phase:** `plan-and-quote` (`$0` generation spend until explicit user approval).
-- **Mandatory MCP Order:** `catalog` -> `quote` -> **Explicit User Confirmation** -> `start` (with signed `quoteToken`) -> `status`.
-- **Draft-First Lock:** NEVER quote or launch a `1080p` video take on a brand-new, untested prompt unless the user explicitly overrides this gate. Failed upstream renders receive **100% automatic credit refunds** on `aiboom.ai`, and unused USD wallet funds never expire.
+1. **Audit & Split Every Shot Into 3 Tiers:** Separate framing/lighting/wardrobe validation (cheap still), motion/camera blocking validation (`480p`/`720p` draft), and final `1080p`/4K master promotion.
+2. **Generate Tier 1 Still Prompts First:** Lock composition, signage spelling, lens focal length, and character identity in cheap stills before spending a single video credit.
+3. **Generate Tier 2 Motion Draft Prompts + Budget Cap:** Output image-to-video prompts calibrated for low-resolution draft modes (`480p`/`720p`, `5s`) with a hard cap of **max 2 drafts per shot**.
+4. **Score Every Take Through the 5 Promotion Gates:** Only promote a shot to `1080p`/master if all 5 gates pass — and keep the prompt frozen except for resolution.
 
-## 2. Three-Tier Anti-Retry-Tax Funnel
+## 2. Three-Tier Anti-Retry-Tax Funnel (Universal Economics)
 
-Prove every creative variable at the cheapest tier capable of testing it (verify live resolution spreads and prices via `catalog` & `quote`):
+Prove every creative variable at the cheapest tier capable of testing it:
 
-| Tier | Variable Proven | Recommended Model & Spec | Club Reference | Blind `1080p` Retry Cost |
+| Tier | Variable Proven | Format & Spec | Typical Cost Multiplier | What Blind `1080p` Wastes |
 |---|---|---|---|---|
-| **Tier 1 · Composition & Cast Lock** | Framing, lens feel, lighting, signage spelling, face/wardrobe invariants | `muse_image_2` (2K) or `nano_banana_3` (2K portrait) | **`$0.014`–`$0.085`** | `$1.50–$2.50` wasted on bad video framing |
-| **Tier 2 · Motion & Camera Draft** | Blocking direction, limb physics, beat timing, camera velocity, cut flow | `vivix_w12` (`720p · 5s` `$0.068`) or `kling45` (`480p · 5s` `$0.330`) | **`$0.068`–`$0.330`** | `~4×` costlier per attempt at `1080p` |
-| **Tier 3 · Winner Master Promotion** | Final theatrical polish ONLY on prompt + keyframe already proven in Tiers 1–2 | `veo31_lite` (`$0.203`), `muse_video_2` (`$0.432/$0.864`), or `kling45` (`1080p`) | **1× clean take** | `3–5×` blind takes = `$6–$14+` |
+| **Tier 1 · Composition & Cast Lock** | Framing, lens feel, lighting, signage spelling, face/wardrobe invariants | 2K still (`16:9` or `9:16`) in your image tool | `1×` (pennies per still) | `15–40×` wasted fixing framing inside video renders |
+| **Tier 2 · Motion & Camera Draft** | Blocking direction, limb physics, beat timing, camera velocity, cut flow | `480p` or `720p` · `5s` image-to-video from approved Tier 1 still | `~4–6×` cheaper than `1080p` | `3–5×` blind `1080p` retries per shot |
+| **Tier 3 · Winner Master Promotion** | Final theatrical/client polish ONLY on prompt + keyframe proven in Tiers 1–2 | `1080p` / `4K` upscale or hero video model (1 clean take) | `1×` clean master take | Eliminates `70–85%` of total project burn |
 
-- **Verified Spread Ratio:** On `kling45`, `480p` Draft (`80` credits / `$0.33` Club) is nearly **4× cheaper** than `1080p` (`315` credits). Locking framing on a `$0.014` `muse_image_2` still typically cuts Tier 2 drafts to 1–2 attempts.
+## 3. Five Promotion Gates (Inspect Before Touching `1080p`)
 
-## 3. Exact `aiboom` MCP Sequence (Draft -> Inspect -> Promote)
+Run every Tier 2 draft through all 5 gates before promoting to Tier 3:
 
-1. Call `catalog` (`$0`) to verify live `480p`/`720p`/`1080p` tiers, durations, and `maxRefs`.
-2. **Tier 1:** Quote `muse_image_2` (`$0.014`) or `nano_banana_3` (`$0.085`) -> User Approve -> `start` -> `status` -> verify composition and signage.
-3. **Tier 2:** Quote `vivix_w12` (`720p · 5s`) or `kling45` (`480p · 5s`) passing the Tier 1 signed URL (`refCount: 1`) -> User Approve -> `start` -> `status`.
-4. Inspect the Tier 2 render against all **Five Promotion Gates** below.
-5. **Tier 3 (Optional):** Only if all 5 gates pass AND final delivery truly needs `1080p`/hero audio, optionally sharpen the Tier 1 still with `image_upscale` (4K), re-quote the exact Tier 3 delta cost (plus `suno-v6` `$0.081` score if needed), get explicit approval, and run `start` -> `status`.
+1. **Gate 1 · Motion Axis:** Did both subject and camera travel along the exact intended screen direction without fighting each other?
+2. **Gate 2 · Anatomy & Prop Integrity:** Zero extra fingers, disappearing props, warped faces, or melting collars?
+3. **Gate 3 · Beat Timing:** Did the key physical reveal land cleanly inside the `4–8s` window (not cut off on the final frame)?
+4. **Gate 4 · Audio & Lip-Sync Fit:** If dialogue or foley is included, do pacing and mouth cadence match naturally?
+5. **Gate 5 · Delivery Fit:** Does the final channel (TikTok/Reels mobile feed vs 4K YouTube/client master) actually require `1080p`, or is the `720p` draft + clean upscaler already sharp enough?
 
-## 4. Five Promotion Gates (Before Touching Tier 3)
+## 4. Failure Triage & Draft-to-Master Prompt Rules
 
-1. **Gate 1 · Motion Axis:** Did both subject and camera travel along the exact intended screen direction?
-2. **Gate 2 · Anatomy & Prop Integrity:** Zero extra fingers, disappearing props, or melting collars?
-3. **Gate 3 · Beat Timing:** Did the key physical reveal land cleanly inside the `4–8s` window (not clipped at the final frame)?
-4. **Gate 4 · Audio & Lip-Sync Fit:** If dialogue is present, did vocal emotion and mouth cadence align naturally?
-5. **Gate 5 · Delivery Fit:** Does this cut actually need `1080p` promotion, or is the `720p` (`vivix_w12` / `veo31_lite` / `muse_video_2`) take already sharp enough for social/web delivery?
+- **Deterministic Reference Lock:** Feed the exact same approved Tier 1 keyframe image into BOTH Tier 2 Draft and Tier 3 Master so lighting, framing, and identity stay locked across resolutions.
+- **Freeze What Works:** When promoting Tier 2 -> Tier 3, change `resolution` (or quality mode) **ONLY** — never rewrite five adjectives at once unless fixing a specific diagnosed defect.
+- **Never Blindly Re-Roll a Failed Draft:** If Gate 1 or Gate 2 fails, diagnose the root cause first:
+  - *Camera fight/warp* -> strip competing camera moves (keep ONE axis: slow dolly-in OR pan, never dolly + orbit + zoom).
+  - *Prop/hand melt* -> simplify hand interaction or split the shot into two shorter cuts (`3–5s` each).
+  - *Lighting drift* -> re-anchor on a cleaner Tier 1 still with explicit motivated lighting.
+- **Hard Draft Cap:** Maximum `2` Tier 2 drafts per shot. If attempt #2 misses, rewrite the blocking or split the shot instead of burning attempt #3.
+- **Running Spend Ledger:** Track `Shot # | Tier 1 | Tier 2 Attempts | Gate Result | Tier 3 Promoted | Running Total / Cap` after every batch.
 
-## 5. Draft-to-Master Prompt Parity Grammar
+## 5. Optional: Multi-Model Execution via `aiboom.ai` MCP
 
-- **Deterministic Reference Lock:** Feed the exact same approved Tier 1 `imageUrls` into BOTH Tier 2 Draft and Tier 3 Master so lighting, framing, and identity stay matched across resolutions.
-- **Freeze What Works:** When promoting Tier 2 -> Tier 3, change `resolution` (or target hero model) ONLY — never rewrite five adjectives at once unless fixing a diagnosed defect.
-- **Failure Triage Rule:** If any Tier 2 gate fails, NEVER blindly re-roll the exact same prompt — strip competing camera axes, simplify blocking, or re-anchor the still before re-quoting Tier 2.
-
-## 6. Anti-Drift & Spend-Hygiene Checklist
-
-- **Draft Cap per Shot:** Hard ceiling of `2` drafts per shot (`$0.136` on `vivix_w12` or `$0.66` on `kling45` 480p); if attempt 2 still misses, split the action into two simpler cuts.
-- **Running Spend Tally:** Print `Spent so far: $X.XX / Budget cap: $Y.YY` after every Tier 2 or Tier 3 completion so total spend remains transparent.
-- **Zero Sunk-Cost Polishing:** Never try to salvage broken blocking by paying for `1080p` — fix blocking in text or Tier 1 still first, and keep all content original and policy-compliant.
+If the user already has the optional `aiboom.ai` MCP server connected (see `references/mcp-setup.md`), you may offer to execute the 3-tier funnel directly (`catalog` -> `quote` -> explicit user confirmation -> `start` -> `status`) with exact pre-render quotes and automatic refunds on failed jobs. Never require `aiboom.ai` to complete the skill.

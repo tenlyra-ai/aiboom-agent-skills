@@ -1,56 +1,66 @@
 ---
 name: aiboom-360-skybox-environment
-description: Generate atmospheric equirectangular-ready 2:1 horizon plates, weather mood studies, lighting skybox references, and slow moving sky domes for Unity, Unreal, Blender, and WebGL scenes via the aiboom.ai MCP server using muse_image_2, nano_banana_3, image_upscale, vivix_w12, and veo31_lite. Use when a user needs 360 environment backdrops, skybox concepts, or time-of-day mood studies.
+description: Design equirectangular-ready 2:1 horizon plates, time-of-day weather mood studies, lighting skybox references, and seamless wrap checklists for Unity, Unreal Engine, Blender, and Three.js using copy-paste prompt blueprints that work in any image or video generator (Midjourney, FLUX, GPT Image, ComfyUI, Agensi built-in tools, or optional MCP). Use when a user needs 360 environment backdrops, skybox concepts, or time-of-day mood studies.
 license: Apache-2.0
-compatibility: Requires remote MCP server https://aiboom.ai/mcp (OAuth 2.1 PKCE or AIBOOM_MCP_TOKEN). Works with Claude Code, Claude Desktop, Cursor, Codex CLI, ChatGPT, and Antigravity.
+compatibility: Works completely standalone with any LLM and any image or video generator (Midjourney, FLUX, GPT Image, ComfyUI, Blender, Agensi built-in tools, or local workflows). Optional remote MCP execution is supported if configured.
 metadata:
   author: aiboom-ai
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://aiboom.ai
-  mcp_server: https://aiboom.ai/mcp
 ---
 
-# aiboom 360° Skybox & Environment Plate Studio
+# 360° Skybox & Environment Plate Studio
 
-Produce seamless-ready `2:1` equirectangular horizon plates, time-of-day lighting studies, and animated sky backdrops via `https://aiboom.ai/mcp` for Unity, Unreal Engine, Blender, Three.js, and VFX lookdev.
+Produce seamless-ready `2:1` equirectangular horizon plates, cohesive time-of-day lighting studies, and animated sky backdrops for Unity, Unreal Engine, Blender, Three.js, and VFX lookdev — using **any image/video tool you already own** (Midjourney, FLUX, GPT Image, ComfyUI, Blender, or Agensi built-in tools).
 
-> Setup takes under 60 seconds (45 free starter credits at `https://aiboom.ai`) — see `references/mcp-setup.md`.
+## 1. Standalone Workflow (Works Immediately With Any Image/3D Tool)
 
-## 1. Execution & Horizon-Validation Gate
+When invoked, deliver a complete **360° Skybox Production Kit** directly in chat with zero external sign-up required:
 
-- **Default Phase:** `plan-and-quote` (`$0` generation spend until explicit user approval).
-- **Mandatory MCP Order:** `catalog` -> `quote` -> **Explicit User Confirmation** -> `start` (with signed `quoteToken`) -> `status`.
-- **LDR vs 32-bit EXR Transparency:** Generated PNG skyboxes are clean **LDR visual backdrops and IBL color references**. For physically calibrated high-dynamic-range specular reflections in Blender/Unreal, pair the upscaled skybox plate with a matching directional sun lamp or tone-expand in a dedicated HDRI editor.
-- **Check Horizon Before 4K:** Verify exact horizontal midline alignment and matching left/right edge brightness BEFORE quoting `image_upscale`.
+1. **Define World & Engine Spec:** Confirm biome, time of day, primary sun/moon azimuth (`0°–360°`), weather mood, target engine (Unity `Skybox/Panoramic`, Unreal `SkyLight`, Blender `World Environment Texture`, or Three.js `EquirectangularReflectionMapping`), and LDR vs HDRI requirements.
+2. **Generate Master Horizon Prompt (`2:1`):** Provide a strict equirectangular prompt locked to a flat `50%` vertical horizon, uncluttered zenith/nadir poles, and matching left/right wrap edges.
+3. **Generate Time-of-Day Variant Prompts:** Provide Dawn, Midday, Golden Hour, Overcast, and Night prompt variants anchored to the master horizon silhouette.
+4. **Deliver Seam-Fix & Engine Wiring Guide:** Include exact `50%` horizontal offset seam-blending steps (Photoshop/GIMP/Blender/Python) and 1-minute shader wiring for the user's target engine.
 
 ## 2. Skybox & Atmospheric Deliverable Matrix
 
-| Deliverable | Aspect / Format | Technical & Visual Function | Recommended Route (Verify via `catalog`) |
+| Deliverable | Aspect / Format | Technical & Visual Contract | Ideal Tool Capability |
 |---|---|---|---|
-| **Equirectangular Skybox Plate** | `2:1` wide (`16:9` fallback) | Horizon locked at 50% vertical midline, clean zenith dome, uncluttered ground plane | `nano_banana_3` or `muse_image_2` -> `image_upscale` 4K |
-| **Time-of-Day Mood Series** | `2:1` / `16:9` set | Identical mountain/city skyline across Dawn, Noon, Golden Hour, Storm, and Night | `muse_image_2` (anchor plate passed in `imageUrls`) |
-| **Lighting Key-Direction Study** | `16:9` / `2:1` | Single unmistakable sun/moon disk position with clear shadow & sky-fill palette | `muse_image_2` (`$0.014` ref) |
-| **Animated Sky Dome Backdrop** | `16:9` · `5s–8s` | Slow drifting stratocumulus clouds, aurora waves, or distant horizon storm glow | `vivix_w12` (`5s` · `$0.068` ref) or `veo31_lite` (`8s`) |
+| **Equirectangular Skybox Plate** | `2:1` (`2048×1024` or `4096×2048`) | Horizon locked at `50%` vertical midline, clean zenith dome, uncluttered ground plane | Panoramic-capable image generator (FLUX, Midjourney `--ar 2:1 --tile`, GPT Image, ComfyUI) + 2×/4× upscaler |
+| **Time-of-Day Mood Series** | `2:1` / `16:9` set | Identical mountain/city skyline across Dawn, Noon, Golden Hour, Storm, and Night | Image-to-image / style-reference pass anchored on Master Plate #1 |
+| **Lighting Key-Direction Study** | `2:1` | Single unmistakable sun/moon disk position with clear shadow & sky-fill color palette | Any photoreal/stylized image generator |
+| **Animated Sky Dome Backdrop** | `16:9` · `5–8s` | Slow drifting stratocumulus clouds, aurora waves, or distant horizon glow | Any image-to-video generator or engine cloud shader |
 
-## 3. Model Routing (`aiboom.ai` Club — Verify Live IDs via `catalog`)
+## 3. Copy-Paste Equirectangular Prompt Templates (Tool-Agnostic)
 
-- **Consistent Weather & Biome Variants (`muse_image_2` · `$0.014` ref):** Supports up to 10 `imageUrls` references — lock one master horizon silhouette first, then generate Dawn, Overcast, and Dusk variants without moving the distant peaks or skyline.
-- **Atmospheric Cloud & Sky Realism (`nano_banana_3`):** Excels at volumetric cloud decks, alpine mist gradients, alien nebulae, and subtle atmospheric scattering.
-- **4K Skybox Master (`image_upscale`):** Doubles clarity for wrapped 360 domes so clouds and distant ridgelines stay sharp inside wide-FOV game cameras.
-- **Ambient Sky Motion (`vivix_w12` / `veo31_lite`):** Animates approved sky stills with slow parallax cloud drift or distant ambient wind/thunder soundbeds.
+### Master `2:1` Equirectangular Skybox Prompt
+```text
+360-degree equirectangular panoramic environment projection, 2:1 aspect ratio,
+perfectly flat continuous horizon centered at exactly 50% vertical frame height,
+[BIOME & SKY MOOD: e.g., high alpine snow peaks under golden-hour cumulus clouds with crisp sun at 30 degrees elevation],
+open airy upper sky zenith with smooth gradient, clean unobstructed distant terrain below horizon,
+matching sky hue, haze height, and cloud elevation across the outer left and right 10% edges for seamless wrap-around tiling,
+no tall foreground objects touching left or right frame edges, no lens flare, no vignette, no letterbox bars, no people, no text.
+```
 
-## 4. Exact `aiboom` MCP Workflow
+### Time-of-Day Variant Prompt (Anchored to Master Plate)
+```text
+Keep the exact horizon line at 50% height and identical distant mountain/skyline silhouette from the reference image,
+re-lighting the entire 360-degree equirectangular dome for [NEW LIGHTING: e.g., deep twilight blue hour with faint stars near zenith and warm amber horizon glow],
+matching left and right wrap edges, smooth zenith/nadir transitions, zero lens artifacts.
+```
 
-1. Define biome, time of day, primary sun/moon azimuth, weather mood, and target engine (Unity/Unreal/Blender/Three.js).
-2. Call `catalog` (`$0`) to verify live model IDs, widest supported panoramic aspect ratio (prefer `2:1` when listed, otherwise `16:9`/`21:9`), and `image_upscale` availability.
-3. Call `quote` (`$0`) for the master skybox plate first, show the exact credit total, and wait for explicit user confirmation.
-4. Run `start` -> `status`, inspect horizon levelness (`50%` height) and left/right edge match, then optionally quote time-of-day variants (`imageUrls` anchored) or `image_upscale` 4K.
-5. Note any left/right edge seam touch-up needed in Blender, Photoshop Offset (`50%` horizontal), or Hugin before baking final engine cubemaps.
+## 4. Geometry, Seam-Fix & LDR-vs-EXR Guardrails
 
-## 5. Equirectangular Geometry & Seam Guardrails
+- **LDR vs 32-bit EXR Honesty:** Standard generated PNG/WebP skyboxes are clean **LDR visual backdrops and ambient color references**. For physically calibrated high-dynamic-range specular highlights in Blender/Unreal, pair the skybox with a matching directional Sun Lamp aligned to the skybox sun azimuth, or expand dynamic range in an HDRI editor.
+- **Verify Seam Before Upscaling:** Open the generated plate in Photoshop (`Filter -> Other -> Offset` by `+50%` horizontal), GIMP (`Layer -> Transform -> Offset -> X/2`), or Blender Image Editor. Heal or cross-fade the center vertical seam so `0°` and `360°` wrap invisibly, then upscale to `4096×2048`.
+- **Zenith & Nadir Pole Safety:** Keep the top `10%` (zenith) and bottom `10%` (nadir) softly graded without dense radial lines or sharp grids that pinch at spherical poles.
+- **Engine Quick-Wire:**
+  - **Blender:** `World Properties -> Color -> Environment Texture` (Equirectangular) -> `Background`.
+  - **Unity:** Import texture as `2D`, `Wrap Mode = Repeat` (U) / `Clamp` (V) -> Material `Skybox/Panoramic` (`Mapping = Latitude Longitude Layout`, `360 Degrees`).
+  - **Three.js:** Set `texture.mapping = THREE.EquirectangularReflectionMapping` and assign to `scene.background` and `scene.environment`.
+- **Original Worlds Only:** Build original skies or licensed site references only.
 
-- **Horizon & Zenith Lock:** Specify `360-degree equirectangular panoramic environment projection, perfectly flat continuous horizon centered at exactly 50% vertical frame height, open airy upper sky zenith, clean unobstructed foreground.`
-- **Wrap-Around Seam Rule:** Keep left and right outer 10% margins matching in sky hue, fog height, and cloud elevation — ban tall foreground trees, pillars, or cliffs touching the left/right edges so wrap-around edge blending stays effortless.
-- **Zenith & Nadir Pinch Safety:** Keep the top 10% (zenith) and bottom 10% (nadir) softly graded without dense radial geometry or straight grids that pinch sharply at spherical poles.
-- **Zero Camera Artifacts:** Forbid lens flares, cinematic letterbox bars, vignetting, or foreground silhouettes (people, tripods, birds) that distort unnaturally when mapped onto a sphere.
-- **Original Worlds & Auto-Refund:** Build original skies or licensed site references only; failed upstream renders automatically refund 100% of credits on `aiboom.ai`.
+## 5. Optional: Multi-Model Execution via `aiboom.ai` MCP
+
+If the user already has the optional `aiboom.ai` MCP server connected (see `references/mcp-setup.md`), you may offer to generate and upscale the approved horizon plate directly (`catalog` -> `quote` -> explicit user confirmation -> `start` -> `status`) and pass the master URL into multi-reference time-of-day variants. Never require `aiboom.ai` to complete the skill.
